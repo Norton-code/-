@@ -1,0 +1,46 @@
+<section class="section-block two-column">
+  <div class="section-panel">
+    <div class="section-head compact">
+      <div>
+        <h2>我的书架</h2>
+        <p>登录后可收藏作品，方便继续阅读。</p>
+      </div>
+    </div>
+    <div class="stack-list">
+      <% bookshelf.forEach(function(item) { %>
+        <div class="stack-item">
+          <div>
+            <h4><%= item.title %></h4>
+            <p><%= item.author_name %> · <%= item.category %> · <%= item.chapter_count || 0 %> 章</p>
+          </div>
+          <a class="ghost-button" href="/novel/<%= item.id %>">打开</a>
+        </div>
+      <% }) %>
+      <% if (bookshelf.length === 0) { %>
+        <div class="empty-state">书架还是空的，去书库挑一本开始追更。</div>
+      <% } %>
+    </div>
+  </div>
+  <div class="section-panel">
+    <div class="section-head compact">
+      <div>
+        <h2>最近阅读</h2>
+        <p>自动记录上次阅读到的章节。</p>
+      </div>
+    </div>
+    <div class="stack-list">
+      <% history.forEach(function(item) { %>
+        <div class="stack-item">
+          <div>
+            <h4><%= item.novel_title %></h4>
+            <p>上次读到：<%= item.chapter_title %></p>
+          </div>
+          <a class="ghost-button" href="/read/<%= item.novel_id %>/<%= item.chapter_id %>">继续阅读</a>
+        </div>
+      <% }) %>
+      <% if (history.length === 0) { %>
+        <div class="empty-state">还没有阅读记录，读完一章后会显示在这里。</div>
+      <% } %>
+    </div>
+  </div>
+</section>

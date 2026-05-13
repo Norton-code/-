@@ -1,0 +1,36 @@
+<section class="reader-shell">
+  <aside class="chapter-sidebar">
+    <div class="reader-header">
+      <a class="ghost-button" href="/library">返回书库</a>
+      <div>
+        <h2><%= novel.title %></h2>
+        <p><%= novel.author_name %> · <%= novel.category %></p>
+      </div>
+    </div>
+    <div class="chapter-list">
+      <% chapters.forEach(function(ch) { %>
+        <a class="chapter-item <%= ch.id === chapter.id ? 'is-active' : '' %>" href="/read/<%= novel.id %>/<%= ch.id %>">
+          <strong><%= ch.title %></strong>
+          <span><%= new Date(ch.updated_at).toLocaleDateString('zh-CN', {year:'numeric', month:'2-digit', day:'2-digit'}) %></span>
+        </a>
+      <% }) %>
+    </div>
+  </aside>
+  <article class="reader-article">
+    <div class="reader-article-head">
+      <div>
+        <span class="reader-label">章节阅读器</span>
+        <h1><%= chapter.title %></h1>
+      </div>
+    </div>
+    <div class="reader-content"><%= chapter.content %></div>
+    <div class="card-actions" style="margin-top: 32px; justify-content: center;">
+      <% if (prevChapter) { %>
+        <a class="secondary-button" href="/read/<%= novel.id %>/<%= prevChapter.id %>">上一章</a>
+      <% } %>
+      <% if (nextChapter) { %>
+        <a class="primary-button" href="/read/<%= novel.id %>/<%= nextChapter.id %>">下一章</a>
+      <% } %>
+    </div>
+  </article>
+</section>

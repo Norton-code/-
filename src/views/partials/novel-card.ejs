@@ -1,0 +1,29 @@
+<article class="book-card">
+  <% if (novel.cover) { %>
+    <img class="book-cover" src="<%= novel.cover %>" alt="<%= novel.title %> 封面">
+  <% } else { %>
+    <div class="book-cover" aria-hidden="true"></div>
+  <% } %>
+  <div class="book-title-row">
+    <div>
+      <h3 class="book-title"><%= novel.title %></h3>
+      <div class="book-meta"><%= novel.author_name %> · <%= novel.category %></div>
+    </div>
+    <span class="status-pill <%= novel.status %>"><%= novel.status === 'published' ? '已发布' : '草稿' %></span>
+  </div>
+  <p class="book-summary"><%= novel.summary %></p>
+  <div class="book-tags">
+    <% if (novel.tags) { novel.tags.split(',').forEach(function(tag) { %>
+      <span class="category-pill"><%= tag.trim() %></span>
+    <% })} %>
+  </div>
+  <div class="meta-row">
+    <span><%= novel.chapter_count || 0 %> 章</span>
+    <span><%= (novel.word_count || 0).toLocaleString('zh-CN') %> 字</span>
+    <span>更新于 <%= new Date(novel.updated_at).toLocaleDateString('zh-CN', {year:'numeric', month:'2-digit', day:'2-digit'}) %></span>
+  </div>
+  <div class="card-actions">
+    <a class="primary-button" href="/novel/<%= novel.id %>">查看详情</a>
+    <a class="secondary-button" href="/read/<%= novel.id %>">立即阅读</a>
+  </div>
+</article>

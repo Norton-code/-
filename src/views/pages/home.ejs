@@ -1,0 +1,84 @@
+<section class="hero-card">
+  <div class="hero-copy">
+    <span class="hero-badge">全栈版已上线</span>
+    <h1>给作者一个发布阵地，给读者一个顺手好读的书城。</h1>
+    <p>现在已是真正的全栈应用：Express 后端、SQLite 数据库、真实会话认证、文件上传、阅读记录持久化。</p>
+    <div class="hero-actions">
+      <a class="primary-button" href="/library">进入书库</a>
+      <a class="secondary-button" href="/novels/studio">我要投稿</a>
+    </div>
+    <ul class="hero-points">
+      <li>作者投稿与章节管理</li>
+      <li>读者搜索、分类筛选、书架收藏</li>
+      <li>章节阅读器与阅读记录</li>
+    </ul>
+  </div>
+  <div class="hero-panel">
+    <div class="mini-stat">
+      <span>站内作品</span>
+      <strong><%= stats.novelCount %></strong>
+    </div>
+    <div class="mini-stat">
+      <span>已发布章节</span>
+      <strong><%= stats.chapterCount %></strong>
+    </div>
+    <div class="mini-stat">
+      <span>活跃作者</span>
+      <strong><%= stats.authorCount %></strong>
+    </div>
+    <div class="demo-card">
+      <h3>演示账号</h3>
+      <p>作者：墨北 / author123</p>
+      <p>读者：小满 / reader123</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-head">
+    <div>
+      <h2>热门推荐</h2>
+      <p>适合首页聚合推荐、拉新和榜单展示。</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <% featuredNovels.forEach(function(novel) { %>
+      <%- include('../partials/novel-card', { novel: novel }) %>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section-block two-column">
+  <div class="section-panel">
+    <div class="section-head compact">
+      <div>
+        <h2>最近更新</h2>
+        <p>优先展示最近有新章节的作品。</p>
+      </div>
+    </div>
+    <div class="stack-list">
+      <% recentNovels.forEach(function(novel) { %>
+        <div class="stack-item">
+          <div>
+            <h4><%= novel.title %></h4>
+            <p><%= novel.summary %></p>
+          </div>
+          <a class="ghost-button" href="/novel/<%= novel.id %>">详情</a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="section-panel">
+    <div class="section-head compact">
+      <div>
+        <h2>分类频道</h2>
+        <p>帮助读者按兴趣快速发现内容。</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      <% categories.forEach(function(cat) { %>
+        <a class="ghost-button" href="/library?category=<%= encodeURIComponent(cat.name) %>"><%= cat.name %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>

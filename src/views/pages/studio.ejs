@@ -1,0 +1,119 @@
+<section class="section-block">
+  <div class="section-head">
+    <div>
+      <h2>作者中心</h2>
+      <p>作者登录后即可创建作品、上传封面并持续发布章节。</p>
+    </div>
+  </div>
+
+  <div class="studio-gate">
+    <div class="gate-card">当前已登录作者：<%= user.username %>。新建作品后即可继续添加章节。</div>
+  </div>
+
+  <div class="studio-layout">
+    <div class="studio-panel">
+      <h3>创建新作品</h3>
+      <form class="form-grid" action="/novels/create" method="POST" enctype="multipart/form-data">
+        <label>
+          <span>书名</span>
+          <input name="title" type="text" maxlength="40" required>
+        </label>
+        <label>
+          <span>分类</span>
+          <select name="category" required>
+            <option value="都市">都市</option>
+            <option value="玄幻">玄幻</option>
+            <option value="科幻">科幻</option>
+            <option value="悬疑">悬疑</option>
+            <option value="言情">言情</option>
+            <option value="历史">历史</option>
+          </select>
+        </label>
+        <label>
+          <span>标签（逗号分隔）</span>
+          <input name="tags" type="text" placeholder="成长, 逆袭, 热血">
+        </label>
+        <label>
+          <span>作品状态</span>
+          <select name="status" required>
+            <option value="published">直接发布</option>
+            <option value="draft">先存草稿</option>
+          </select>
+        </label>
+        <label class="full-width">
+          <span>封面图片</span>
+          <input name="cover" type="file" accept="image/*">
+        </label>
+        <label class="full-width">
+          <span>作品简介</span>
+          <textarea name="summary" rows="4" maxlength="240" required></textarea>
+        </label>
+        <button class="primary-button" type="submit">发布作品</button>
+      </form>
+    </div>
+
+    <div class="studio-panel">
+      <h3>新增章节</h3>
+      <form class="form-grid" action="/chapters/create" method="POST">
+        <label class="full-width">
+          <span>选择作品</span>
+          <select name="novelId" required>
+            <% novels.forEach(function(novel) { %>
+              <option value="<%= novel.id %>"><%= novel.title %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label>
+          <span>章节标题</span>
+          <input name="title" type="text" maxlength="40" required>
+        </label>
+        <label>
+          <span>章节状态</span>
+          <select name="status" required>
+            <option value="published">立即发布</option>
+            <option value="draft">保存草稿</option>
+          </select>
+        </label>
+        <label class="full-width">
+          <span>章节正文</span>
+          <textarea name="content" rows="10" required></textarea>
+        </label>
+        <button class="primary-button" type="submit">保存章节</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="studio-panel authored-panel">
+    <div class="section-head compact">
+      <div>
+        <h3>我的作品</h3>
+        <p>查看已创建小说和章节进度。</p>
+      </div>
+    </div>
+    <div class="stack-list">
+      <% novels.forEach(function(novel) { %>
+        <div class="authored-item">
+          <div class="book-title-row">
+            <div>
+              <h4><%= novel.title %></h4>
+              <p><%= novel.summary %></p>
+            </div>
+            <span class="status-pill <%= novel.status %>"><%= novel.status === 'published' ? '已发布' : '草稿' %></span>
+          </div>
+          <div class="authored-meta">
+            <span class="category-pill"><%= novel.category %></span>
+            <span><%= novel.published_count || 0 %> 个已发布章节</span>
+            <span><%= novel.chapter_count || 0 %> 个总章节</span>
+            <span><%= (novel.word_count || 0).toLocaleString('zh-CN') %> 字</span>
+          </div>
+          <div class="card-actions">
+            <a class="ghost-button" href="/novel/<%= novel.id %>">查看读者页</a>
+          </div>
+        </div>
+      <% }) %>
+      <% if (novels.length === 0) { %>
+        <div class="empty-state">还没有作品，先创建第一本小说。</div>
+      <% } %>
+    </div>
+  </div>
+</section>

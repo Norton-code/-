@@ -1,0 +1,43 @@
+<section class="section-block" style="max-width: 480px; margin: 40px auto;">
+  <div class="auth-tabs">
+    <a class="auth-tab <%= mode === 'login' ? 'is-active' : '' %>" href="/auth/login">登录</a>
+    <a class="auth-tab <%= mode === 'register' ? 'is-active' : '' %>" href="/auth/register">注册</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="empty-state" style="margin-bottom: 16px; color: #ff7b7b;"><%= error %></div>
+  <% } %>
+
+  <% if (mode === 'login') { %>
+    <form class="auth-form" action="/auth/login" method="POST">
+      <label>
+        <span>用户名</span>
+        <input name="username" type="text" required>
+      </label>
+      <label>
+        <span>密码</span>
+        <input name="password" type="password" required>
+      </label>
+      <button class="primary-button" type="submit">登录</button>
+    </form>
+  <% } else { %>
+    <form class="auth-form" action="/auth/register" method="POST">
+      <label>
+        <span>用户名</span>
+        <input name="username" type="text" minlength="2" maxlength="16" required>
+      </label>
+      <label>
+        <span>密码</span>
+        <input name="password" type="password" minlength="6" required>
+      </label>
+      <label>
+        <span>角色</span>
+        <select name="role" required>
+          <option value="reader">读者</option>
+          <option value="author">作者</option>
+        </select>
+      </label>
+      <button class="primary-button" type="submit">注册账号</button>
+    </form>
+  <% } %>
+</section>

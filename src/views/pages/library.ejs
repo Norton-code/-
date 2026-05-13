@@ -1,0 +1,34 @@
+<section class="section-block">
+  <div class="section-head">
+    <div>
+      <h2>小说书库</h2>
+      <p>支持关键词搜索、分类筛选和状态浏览。</p>
+    </div>
+  </div>
+
+  <form class="filter-bar" action="/library" method="GET">
+    <div class="search-box">
+      <input name="q" type="search" placeholder="搜索书名、作者、简介关键词" value="<%= filters.q %>">
+    </div>
+    <select name="category" onchange="this.form.submit()">
+      <option value="全部">全部分类</option>
+      <% categories.forEach(function(cat) { %>
+        <option value="<%= cat.name %>" <%= filters.category === cat.name ? 'selected' : '' %>><%= cat.name %></option>
+      <% }) %>
+    </select>
+    <select name="sort" onchange="this.form.submit()">
+      <option value="updated_at" <%= filters.sort === 'updated_at' ? 'selected' : '' %>>按最近更新</option>
+      <option value="word_count" <%= filters.sort === 'word_count' ? 'selected' : '' %>>按字数</option>
+      <option value="title" <%= filters.sort === 'title' ? 'selected' : '' %>>按书名</option>
+    </select>
+  </form>
+
+  <div class="card-grid">
+    <% novels.forEach(function(novel) { %>
+      <%- include('../partials/novel-card', { novel: novel }) %>
+    <% }) %>
+  </div>
+  <% if (novels.length === 0) { %>
+    <div class="empty-state">没有匹配的作品，换个关键词或分类试试。</div>
+  <% } %>
+</section>

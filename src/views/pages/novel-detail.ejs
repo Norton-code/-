@@ -1,0 +1,56 @@
+<section class="section-block">
+  <div class="two-column">
+    <div class="section-panel">
+      <% if (novel.cover) { %>
+        <img class="drawer-cover" src="<%= novel.cover %>" alt="<%= novel.title %> 封面">
+      <% } else { %>
+        <div class="drawer-cover" aria-hidden="true"></div>
+      <% } %>
+    </div>
+    <div class="section-panel">
+      <div class="section-head compact">
+        <div>
+          <h2><%= novel.title %></h2>
+          <p><%= novel.author_name %> · <%= novel.category %> · <%= (novel.word_count || 0).toLocaleString('zh-CN') %> 字</p>
+        </div>
+        <span class="status-pill <%= novel.status %>"><%= novel.status === 'published' ? '已发布' : '草稿' %></span>
+      </div>
+      <p class="book-summary"><%= novel.summary %></p>
+      <div class="book-tags">
+        <% if (novel.tags) { novel.tags.split(',').forEach(function(tag) { %>
+          <span class="category-pill"><%= tag.trim() %></span>
+        <% })} %>
+      </div>
+      <div class="drawer-actions">
+        <% if (chapters.length > 0) { %>
+          <a class="primary-button" href="/read/<%= novel.id %>">从第一章开始</a>
+        <% } %>
+        <% if (user) { %>
+          <% if (isBookshelf) { %>
+            <button class="secondary-button" disabled>已在书架</button>
+          <% } else { %>
+            <form action="/bookshelf/add/<%= novel.id %>" method="POST" style="display:inline">
+              <button class="secondary-button" type="submit">加入书架</button>
+            </form>
+          <% } %>
+        <% } else { %>
+          <a class="secondary-button" href="/auth/login">登录后收藏</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head compact" style="margin-top: 24px;">
+    <div>
+      <h3>章节目录</h3>
+      <p><%= chapters.length %> 个已发布章节</p>
+    </div>
+  </div>
+  <div class="drawer-chapters">
+    <% chapters.forEach(function(chapter) { %>
+      <a class="ghost-button drawer-chapter-button" href="/read/<%= novel.id %>/<%= chapter.id %>">
+        <%= chapter.title %>
+      </a>
+    <% }) %>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-mark">橙</div>
+    <div>
+      <div class="brand">橙墨小说</div>
+      <div class="brand-subtitle">全栈版 · 作者投稿 / 读者阅读 / 搜索分类 / 书架</div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <a class="nav-link<%= currentPath === '/' ? ' is-active' : '' %>" href="/">首页</a>
+    <a class="nav-link<%= currentPath === '/library' ? ' is-active' : '' %>" href="/library">书库</a>
+    <a class="nav-link<%= currentPath === '/bookshelf' ? ' is-active' : '' %>" href="/bookshelf">我的书架</a>
+    <a class="nav-link<%= currentPath === '/novels/studio' ? ' is-active' : '' %>" href="/novels/studio">作者中心</a>
+  </nav>
+  <div class="top-actions">
+    <% if (user) { %>
+      <div class="user-chip">
+        <span><%= user.username %></span>
+        <span class="muted"><%= user.role === 'author' ? '作者' : '读者' %></span>
+        <form action="/auth/logout" method="POST" style="display:inline">
+          <button class="ghost-button" type="submit">退出</button>
+        </form>
+      </div>
+    <% } else { %>
+      <a class="ghost-button" href="/auth/login">登录 / 注册</a>
+    <% } %>
+  </div>
+</header>
